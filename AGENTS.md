@@ -28,6 +28,18 @@ site.config.json. Keep the provisioner's config shape: name, description, domain
 jamstacks.siteId/cdnUrl and optional provisioningId. Business data never goes there. Reuse the design's
 illustrations and palette rather than adding unrelated assets.
 
+### Willowstep content ownership
+
+`content/business.ts` owns clinic contact details, landmark and hours. Edit prices, the fees
+effective date and appointment availability in `content/appointments.ts`. Profiles, rota and
+new-patient status live in `content/practitioners.ts`. Update the two appointment/practitioner
+reference arrays together. Checklist advice lives in `content/first-visit.ts`. A paused appointment
+hides its links and conditional checklist advice until it is offered again. Each route owns its
+page copy. The reusable Harris mat, rules, portraits and map live in `components/clinic-art.tsx`,
+along with the decorative InkEdge, PressureContours, StrideTrail and BandPrints. Their CSS-only
+partners (`ruler-edge`, `sheet-edge`, `sheet-stack`, `ticket`, `mat-grid-bg`) live in
+`app/tailwind.input.css` and are hidden in print.
+
 ## Styling: Tailwind CSS v4
 
 Use utilities in components. `app/tailwind.input.css` owns tokens, theme mappings, base styles, small

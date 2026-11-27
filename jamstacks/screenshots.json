@@ -1,0 +1,22 @@
+{
+  "templateId": "next-podiatry-minimal",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "fullPage": false,
+  "captures": [
+    {
+      "mode": "light",
+      "sha256": "69899ab1223200b1da6babda6ffb6f2657b65ef9f1d392f953efffa3fda1dfad",
+      "file": "jamstacks/home-light.jpg",
+      "bytes": 164211
+    },
+    {
+      "mode": "dark",
+      "sha256": "ac14d3b700e0c83ab9473c9c4a04e29e19547d043d18c6477dff96706002be75",
+      "file": "jamstacks/home-dark.jpg",
+      "bytes": 174331
+    }
+  ]
+}

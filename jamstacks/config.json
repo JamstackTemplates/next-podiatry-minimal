@@ -1,0 +1,19 @@
+{
+  "name": "Willowstep Podiatry",
+  "description": "A quiet, paper-white podiatry theme drawn from the ink footprint mat: a stride of pressure-print footprints that inks itself across the hero, practitioner profiles with clinic-day filters, appointment types and fees on a minutes ruler, a first-visit checklist laid out step by step along the stride, week-strip opening hours with an open-now status and a Jamstacks contact component for appointment enquiries.",
+  "tech": "next",
+  "type": "podiatry",
+  "style": "minimal",
+  "internal": false,
+  "components": [
+    "support-form"
+  ],
+  "configFile": "site.config.json",
+  "screenshots": {
+    "light": "jamstacks/home-light.jpg",
+    "dark": "jamstacks/home-dark.jpg",
+    "theme": {
+      "strategy": "media"
+    }
+  }
+}

@@ -1,34 +1,41 @@
-import type { Metadata } from 'next';
-import { business } from '../../content/business';
-import { CopyEmail } from '../../components/copy-email';
-import { JamstacksSupportForm } from '../../components/jamstacks-support-form';
+import { ContactAside, ContactCopy, ContactDetails, ContactHeading, ContactLayout, EnquirySheet, MessageItem, MessageList } from '../../components/contact-layout';
 import { PageHead } from '../../components/page-head';
-import { absoluteUrl } from '../../lib/paths';
-import { site } from '../../lib/site';
+import { UrgentNote } from '../../components/page-sections';
+import { pageMetadata } from '../../lib/metadata';
 
-export const metadata: Metadata = { title: 'Contact', description: business.enquiries.introduction,
-  alternates: { canonical: absoluteUrl('/contact/') } };
+export const metadata = pageMetadata('/contact/', 'Contact',
+  'Send Willowstep an appointment enquiry or ask about choosing an appointment, home visits or orthoses.');
 
 export default function ContactPage() {
-  const hosted = Boolean(site.jamstacksSite && site.jamstacksEmbedUrl);
   return <>
-    <PageHead eyebrow="Contact" title={business.enquiries.title}><p>{business.enquiries.introduction}</p></PageHead>
-    <div className="wrap grid gap-10 pb-12 md:grid-cols-2">
-      <section aria-label="Enquiry form">
-        {hosted ? <JamstacksSupportForm siteId={site.jamstacksSite} embedUrl={site.jamstacksEmbedUrl} email={business.email} />
-          : <div className="rounded-ui border border-line bg-surface p-6">
-            <h2 className="text-xl font-bold">Write to us directly</h2>
-            <p className="mt-3 text-muted">The enquiry form is not connected. Please use the email address alongside.</p>
-          </div>}
-      </section>
-      <aside aria-label="Contact details" className="grid content-start gap-4">
-        <h2 className="text-xl font-bold">Email</h2>
-        <a className="text-link wrap-anywhere" href={`mailto:${business.email}`}>{business.email}</a>
-        <div className="flex flex-wrap items-center gap-3"><CopyEmail email={business.email} /></div>
-        {business.phone ? <p><a className="text-link" href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}>{business.phone}</a></p> : null}
-        <h2 className="mt-3 text-xl font-bold">Useful to include</h2>
-        <ul className="list-disc space-y-2 pl-5 text-muted">{business.enquiries.usefulToInclude.map(tip => <li key={tip}>{tip}</li>)}</ul>
-      </aside>
-    </div>
+    <PageHead step={4}>
+      <PageHead.Title>Send an appointment enquiry</PageHead.Title>
+      <PageHead.Lead>Tell us what’s bothering your feet and when you’re free. We’ll reply with times that suit, usually within one working day. An appointment is arranged once we agree a time with you.</PageHead.Lead>
+    </PageHead>
+
+    <ContactLayout>
+      <EnquirySheet label="Appointment enquiry" action="Email the clinic">
+        <ContactHeading>Write to us directly</ContactHeading>
+        <ContactCopy>Send your enquiry by email. You can also ask which appointment to choose, or ask about home visits or orthoses.</ContactCopy>
+      </EnquirySheet>
+      <ContactAside>
+        <MessageList title="What to put in your message">
+          <MessageItem step={1}>What the problem is and how long you’ve had it.</MessageItem>
+          <MessageItem step={2}>The appointment type, if you know it.</MessageItem>
+          <MessageItem step={3}>Your preferred practitioner, if you have one.</MessageItem>
+          <MessageItem step={4}>The days and times you can make.</MessageItem>
+          <MessageItem step={5}>A phone number if you’d prefer a call back.</MessageItem>
+          <MessageItem step={6}>Your postcode for a home visit enquiry.</MessageItem>
+        </MessageList>
+
+        <ContactDetails hours="Clinic hours">
+          <ContactHeading>Clinic details</ContactHeading>
+        </ContactDetails>
+
+        <div className="mt-8">
+          <UrgentNote title="Not for urgent problems">Diabetic with a new wound, colour change or swelling? Don’t wait for an email reply. Call your GP or NHS 24 on <a className="text-link" href="tel:111">111</a> today.</UrgentNote>
+        </div>
+      </ContactAside>
+    </ContactLayout>
   </>;
 }

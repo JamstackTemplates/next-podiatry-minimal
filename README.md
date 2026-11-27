@@ -1,69 +1,61 @@
-# JamstackTemplates Next.js starter
+# Willowstep Podiatry
 
-The shared starter for Next.js templates in the `JamstackTemplates` organization. Its canonical home is
-`JamstackTemplates/template-next`, alongside the templates generated from it.
-It is not a gallery design or a published demo. Business content is sample content. No application code
-in a website created from this template depends on the starter checkout or the portal repository.
+A static Next.js website for a fictitious Edinburgh clinic, built for the Jamstacks gallery. The clinic's
+illustrations follow a Harris ink mat, with pressure-print footprints, measuring rules and a willow sprig.
+The website builds and runs independently of the portal and starter repositories.
 
-## Build your website
+## Preview
 
-Start in the checkout of the repository GitHub created from `JamstackTemplates/template-next`. All
-starter files are already present. Local development requires Node 24 or later and npm.
-
-To build a new site, fill in `plan/PLAN.md`, then tell the coding agent **`Implement plan/PLAN.md`**.
-In Claude Code, `/write-plan <business description>` drafts the brief for you. For a gallery template,
-pass the table row: `/write-plan next-type-style | Business | Description | Form purpose`.
-After reviewing the finished site, run `/cleanup-plan` or delete `plan/` and `.claude/skills/` by hand
-to remove all initial build instructions.
-
-To preview locally, run `npm ci` and `npm run dev` from the repository root.
-
-## Pages
+Use Node 24 or later and npm. Run `npm ci` and `npm run dev` for editing, or `npm run build` and
+`npm start` to serve the production export. Keep `plan/` and `.claude/skills/` during review.
+After review, `/cleanup-plan` or manual removal of those folders is sufficient.
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Minimal content-driven home page and Organization JSON-LD |
-| `/contact/` | Hosted support form when configured; visible email alternative |
-| `/404.html` | Friendly static error page |
+| `/` | Clinic overview, common fees, directory, first-visit preview, opening hours and directions |
+| `/practitioners/` | Full profiles and clinic-day filter |
+| `/fees/` | Appointment fees, durations, practitioner links, extras and payment policy |
+| `/first-visit/` | Preparation checklist, assessment timeline and urgent-care guidance |
+| `/contact/` | Appointment enquiries, contact details and hours |
+| `/404.html` | Static error page |
 
-## Make it yours
+## Edit clinic content
 
 | File | Owns |
 | --- | --- |
-| `content/business.ts` | Shared business name, contact details and starter sample copy |
-| `app/page.tsx`, `app/<route>/page.tsx` | Page composition and editable copy such as headings and calls to action |
-| `content/menu.ts` or `content/services.ts` (add when needed) | Industry-specific typed collections |
-| `site.config.json` | Public name, description, hostname, optional timeZone and Jamstacks integration |
-| `app/tailwind.input.css` | Theme tokens, utility mappings and small shared styles |
-| `components/site-header.tsx`, `site-footer.tsx` | Replaceable navigation and visual shell |
-| `lib/structured-data.ts` | Schema type/properties derived from real content |
-| `app/sitemap.ts` | Public routes; update when adding a page |
+| `app/page.tsx` and `app/<route>/page.tsx` | Page headings, explanations, navigation calls to action and page metadata |
+| `content/business.ts` | Clinic name and wordmark, public email and phone, street address, landmark and weekly hours |
+| `content/practitioners.ts` | Profiles, `clinicDays`, `acceptingNewPatients`, optional `existingPatientsBio` and appointment references |
+| `content/appointments.ts` | Appointment types, whole-pound prices, durations, availability, practitioner references, extras and `feesEffectiveFrom` |
+| `content/first-visit.ts` | Checklist labels, details and optional appointment-specific advice |
+| `site.config.json` | Public name, description, hostname, time zone and public Jamstacks integration |
+| `app/tailwind.input.css`, `components/clinic-art.tsx` | Theme tokens, paper texture, filters and the reusable SVG artwork |
+| `lib/structured-data.ts`, `app/sitemap.ts` | MedicalClinic structured data and public routes |
 
-Edit page copy in the route file, for example `<Hero.Heading>Seasonal flowers</Hero.Heading>`
-in `app/page.tsx` for the Home page. The backing
-component owns the styling and interactions. Use typed fields for data the site needs to look up or
-reuse. For example, change `business.email` to update Contact. Rename in `business.name` and
-`site.config.json.name`. Add a typed core-content file for frequent owner edits: a food menu should use
-the existing sections/items/price/availability model; changes such as sold out, seasonal or a new section
-should be data edits with actionable content tests. Do not add business content to configuration: the
-Jamstacks provisioner replaces that file wholesale, possibly adding `provisioningId`.
+- **Change a fee.** In `content/appointments.ts`, find `id: 'general-treatment'` and change
+  `priceGBP: 48` to `priceGBP: 50`. After a rebuild, Home and Appointments & fees show £50.
+  Set `priceFrom: true` if the number is a starting price. Edit `feesEffectiveFrom` when a new fee
+  schedule takes effect.
+- **Change new-patient availability.** In `content/practitioners.ts`, find `id: 'morag-lennie'` and
+  set `acceptingNewPatients: true`. Home drops the existing-patients note and the profile shows
+  “Taking new patients” and the standard `bio`. Set `clinicDays` to the days the practitioner is in,
+  using `mon` through `sat`. Both the directory and filter use the updated days.
+- **Pause an appointment.** Set its `offered` flag to `false`. Home, fees, profile links,
+  checklist choices and related checklist advice update together. Keep the stored references to restore
+  the links and advice when the type is offered again.
+- **Add an appointment or checklist item.** Give each new record a stable, lowercase URL-safe ID.
+  Update both `appointmentTypeIds` and `practitionerIds` when a practitioner offers a type. Keep five
+  types marked `common`. Checklist entries use `appliesTo: 'all'` or an appointment ID. The checklist
+  selector includes suitable first appointments and types with their own preparation advice.
+- **Update clinic details.** Edit `business` and also update `site.config.json.name` if renaming the
+  clinic. Edit the SVG in `components/clinic-art.tsx` if the schematic needs to change. The directions
+  link goes to the public landmark. Use `site.config.json.timeZone` for the IANA zone. Hours use
+  same-day intervals in local time. Omit both times for a closed day.
 
-## Appearance and optional local-business features
-
-The starter uses system fonts, neutral Tailwind v4 tokens and the published `jamstacks` package's
-ThemeProvider, ThemeScript and DarkModeToggle. No font download or font licence file is needed for
-system fonts. Each designed template chooses and documents self-hosted font packages and their licences.
-Utilities live in components; colours originate in CSS tokens with light, automatic-dark and explicit-dark
-values plus `@theme inline` mappings. Keep the hosted form's primary fill dark enough for white text.
-Keyboard focus, reduced motion and print styles are included. The footer credit is yours to keep,
-reword or remove.
-
-For a business with visiting hours, add address/directions/hours to typed content, set the IANA `timeZone`
-in site.config.json and use optional `GoogleMap`, `TimeZoneNote` and `OpenBadge` components. GoogleMap
-accepts an address and descriptive title; map helpers need no key. `OpenBadge` accepts seven
-`OpeningHours` records, uses the business zone and refreshes each minute in the browser; static/no-JS
-output is neutral. Same-day intervals only: overnight hours fail validation and need a tested extension
-before use. The baseline home page does not load a map or assert opening hours.
+Edit page copy in its route file, for example `<Hero.Heading>…</Hero.Heading>` in `app/page.tsx`.
+The named component handles styling and semantics. Both variable fonts are self-hosted through
+Fontsource with SIL Open Font License 1.1 notices in their npm packages. The clinic uses Besley for
+headings and Gantari for copy, schedules and fee labels.
 
 ## Public configuration
 
@@ -77,9 +69,8 @@ before use. The baseline home page does not load a map or assert opening hours.
 }
 ```
 
-The starter itself leaves domain/timeZone unset. Gallery templates use their folder name plus
-`.jamstacks.net`; customers replace the demo domain with their own. Do not invent canonical URLs when
-the deployed address is unknown.
+The demo sets the gallery hostname and `Europe/London`. Replace them with the public hostname
+and IANA time zone for your clinic.
 
 | Environment variable | Public build-time meaning |
 | --- | --- |
@@ -101,8 +92,8 @@ The real `<jamstacks-support-form>` host and one `{cdn}/sites/{siteId}/embed.js`
 on Contact when configured. Without a site ID there is no embed host/request. Email remains visible
 in either case. The hosted runtime owns name/email/message fields, validation, submission and results.
 Never register the element locally, substitute a form or intercept submission. Contact navigation uses
-full document loads via SiteLink because the runtime has no remount API. Copy must describe an enquiry,
-not a confirmed booking/order/payment; no attachments or extra input fields.
+full document loads via SiteLink because the runtime has no remount API. Use enquiry wording. The clinic arranges appointments separately, after agreeing a time with the patient.
+The support form has name, email and message fields.
 
 For local Jamstacks development, configure an explicit local CDN URL and
 `JAMSTACKS_ALLOW_LOCAL_CDN=1`; remote builds reject localhost. A locally loaded component does not prove
@@ -116,8 +107,8 @@ PAGES_BASE_PATH=/preview PAGES_BASE_URL=https://owner.github.io/preview npm run 
 npm start -- --base /preview --port 3000
 ```
 
-Tests cover config/provisioner compatibility, embed state, content rules, optional opening hours,
-and structured-data escaping. Typecheck uses Next's generated route types.
+Tests cover configuration, embed state, collection validation and availability, London closing times
+and BST transitions, plus MedicalClinic structured data and JSON-LD escaping. Typecheck uses Next's generated route types.
 When changing the Contact integration, base paths or canonical URLs, check the exported HTML and
 sitemap. Verify both configured and unconfigured Contact with the corresponding build settings.
 Test light/dark at desktop and mobile widths, keyboard navigation, unknown routes, repeated Contact
@@ -141,8 +132,7 @@ DNS is managed separately; for template demos the CNAME targets `jamstacktemplat
 
 A host-level CSP must permit same-origin Next.js scripts/assets, the inline theme bootstrap (using an
 appropriate hash/nonce policy), the configured Jamstacks CDN scripts/assets and the published form's
-API connection origin. Derive actual directives from the deployed component. Optional maps require
-`frame-src https://www.google.com`. Apply CSP at the host; static export cannot set response headers
+API connection origin. Derive actual directives from the deployed component. The illustrated map links to Google Maps directions. Apply CSP at the host; static export cannot set response headers
 through a running Next.js server. Do not put private credentials into CSP or relax policies blindly.
 
 ## Publishing assets and structure
@@ -155,12 +145,10 @@ genuine screenshots before running its separate publishing test:
 
 ```sh
 node /home/mythz/src/mythz/jamstacks.net/tools/template-screenshots/capture.mjs \
-  --template /path/to/next-type-style --modes light,dark --executable /usr/bin/chromium
+  --template /path/to/next-podiatry-minimal --modes light,dark --executable /usr/bin/chromium
 node --test jamstacks/config.test.mjs
 ```
 
-Before publication: replace neutral content and shell; validate industry data/schema and all links;
-choose licensed fonts; verify both themes/base-path/embed states; create a neutral 1200×630 public/og.png
-from the finished design and wire metadata; replace the icon; generate gallery captures and validate;
-confirm domain/Pages settings and HTTPS; remove `plan/` and `.claude/skills/` after review. The website must not import or
-link the planning folder. No stock screenshot or OG image is supplied as if it were final.
+The template includes a 1200 × 630 social preview at `public/og.png`. Update it when the public
+wordmark or address changes. Before gallery publishing, review the preview captures, confirm the
+Pages domain and HTTPS, and remove the reviewed `plan/` and `.claude/skills/` folders.
