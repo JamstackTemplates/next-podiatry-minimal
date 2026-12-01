@@ -1,4 +1,4 @@
-import { business } from '../content/business';
+import { business, headline, introduction } from '../content/business';
 import { Hero } from '../components/home-hero';
 import { Fact, FactStrip, FindUs, HomeSection, PreviewStep, PreviewSteps, SectionLink, VisitPreview } from '../components/home-sections';
 import { FeeRuler } from '../components/fee-ruler';
@@ -11,11 +11,14 @@ import { site } from '../lib/site';
 export const metadata = pageMetadata('/', business.name, site.description);
 
 export default function HomePage() {
+  const saturday = business.hours.find(entry => entry.day === 'Saturday');
+  const hasHours = business.hours.length > 0;
+  const locationHeading = hasHours && business.address ? 'Hours and finding us' : hasHours ? 'Clinic hours' : 'Finding us';
   return <>
     <Hero>
-      <Hero.Location>Bruntsfield Links, Edinburgh</Hero.Location>
-      <Hero.Heading>Feet, looked<br />after <em>properly.</em></Hero.Heading>
-      <Hero.Lead>Private podiatry on Bruntsfield Links. Know who you’ll see, what it costs and what to bring before you walk in.</Hero.Lead>
+      {business.locationLabel && <Hero.Location>{business.locationLabel}</Hero.Location>}
+      <Hero.Heading headline={headline} />
+      <Hero.Lead>{introduction}</Hero.Lead>
       <Hero.Actions primary="Send an appointment enquiry" secondary="See appointments and fees" />
       <Hero.HoursLink fallback="See opening hours" />
     </Hero>
@@ -23,8 +26,10 @@ export default function HomePage() {
     <FactStrip title="At a glance">
       <Fact value="price">Appointments from</Fact>
       <Fact value="minutes">Minutes per appointment</Fact>
-      <Fact value="saturday">Saturday mornings</Fact>
-      <Fact value="access">Entrance and treatment room</Fact>
+      {saturday?.opens && <Fact value="saturday">
+        {saturday.opens < '12:00' && saturday.closes && saturday.closes <= '13:00' ? 'Saturday mornings' : 'Saturday appointments'}
+      </Fact>}
+      {business.demoLocation && <Fact value="access">Entrance and treatment room</Fact>}
     </FactStrip>
 
     <HomeSection>
@@ -51,10 +56,10 @@ export default function HomePage() {
       <SectionLink href="/first-visit/">See the first-visit checklist</SectionLink>
     </VisitPreview>
 
-    <FindUs directions="Directions to Bruntsfield Links">
-      <SectionHeading>Hours and finding us</SectionHeading>
-      <SectionLead>On the west side of Bruntsfield Links, with a step-free ground-floor entrance and one accessible treatment room.</SectionLead>
-    </FindUs>
+    {(hasHours || business.address) && <FindUs>
+      <SectionHeading>{locationHeading}</SectionHeading>
+      {business.locationNote && <SectionLead>{business.locationNote}</SectionLead>}
+    </FindUs>}
 
     <EnquiryBand action="Send an appointment enquiry">Not sure which appointment you need? Ask.</EnquiryBand>
   </>;

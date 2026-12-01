@@ -12,7 +12,7 @@ type Props = { children: ReactNode };
 export function FactStrip({ children, title }: Props & { title: ReactNode }) {
   return <section className="fact-tape ruler-edge ruler-edge-bottom bg-accent paper-texture">
     <h2 className="sr-only">{title}</h2>
-    <dl className="wrap grid grid-cols-2 py-2 md:grid-cols-4 md:py-3">{children}</dl>
+    <dl className="wrap grid grid-cols-2 py-2 md:grid-flow-col md:auto-cols-fr md:grid-cols-none md:py-3">{children}</dl>
   </section>;
 }
 
@@ -85,23 +85,23 @@ export function PreviewStep({ children, title, step }: Props & { title: ReactNod
   </li>;
 }
 
-export function FindUs({ children, directions }: Props & { directions: ReactNode }) {
+export function FindUs({ children }: Props) {
   return <section id="hours" className="relative isolate">
     <div aria-hidden="true" className="mat-grid-bg print-hide absolute inset-0 -z-10 [--fade-at:100%_30%]" />
     <div className="wrap section-space">
       {children}
       <div className="mt-7 grid items-start gap-8 lg:grid-cols-2 lg:gap-[clamp(2rem,6vw,6rem)]">
-        <ClinicHours hours={business.hours} />
-        <div>
-          <LinksMap className="sheet-stack print-hide block h-auto w-full border border-line" />
-          <div className="mt-4 flex gap-3">
+        {!!business.hours.length && <ClinicHours hours={business.hours} />}
+        {business.address && <div>
+          {business.demoLocation && <LinksMap className="sheet-stack print-hide block h-auto w-full border border-line" />}
+          <div className={`flex gap-3 ${business.demoLocation ? 'mt-4' : ''}`}>
             <Icon name="pin" size={22} className="mt-0.5 text-accent-ink" />
             <div>
               <ClinicAddress />
-              <p className="mt-2"><Directions>{directions}</Directions></p>
+              <p className="mt-2"><Directions /></p>
             </div>
           </div>
-        </div>
+        </div>}
       </div>
     </div>
   </section>;

@@ -1,8 +1,10 @@
-/** Clinic-day codes are listed in display order. Sunday is closed. */
-export const clinicDays = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
+import { business } from './business.ts';
+
+/** Clinic-day codes are listed in display order. */
+export const clinicDays = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
 export type ClinicDay = typeof clinicDays[number];
 export const fullClinicDay = {
-  mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday',
+  mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday',
 } satisfies Record<ClinicDay, string>;
 
 export const practitionerMotifs = ['goniometer', 'nail-nippers', 'monofilament', 'small-shoe'] as const;
@@ -36,7 +38,7 @@ export const practitioners: readonly Practitioner[] = [
     focus: ['Running and walking injuries', 'Heel and arch pain', 'Gait analysis', 'Custom orthoses'],
     clinicDays: ['mon', 'tue', 'thu'],
     acceptingNewPatients: true,
-    bio: "Isla set up Willowstep after eight years in sports clinics. She watches you walk and run before she looks at a single X-ray, and she'll tell you when insoles won't help.",
+    bio: "Isla opened the clinic after eight years in sports clinics. She watches you walk and run before she looks at a single X-ray, and she'll tell you when insoles won't help.",
     appointmentTypeIds: ['new-patient-assessment', 'general-treatment', 'biomechanical-assessment', 'childrens-assessment', 'custom-orthoses', 'orthotic-review'],
     motif: 'goniometer',
   },
@@ -78,3 +80,7 @@ export const practitioners: readonly Practitioner[] = [
     motif: 'small-shoe',
   },
 ];
+
+export const publicClinicDays = clinicDays.filter(day => business.hours.length
+  ? business.hours.some(entry => entry.day === fullClinicDay[day] && entry.opens)
+  : practitioners.some(person => person.clinicDays.includes(day)));

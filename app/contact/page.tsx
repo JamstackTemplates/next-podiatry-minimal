@@ -4,7 +4,7 @@ import { UrgentNote } from '../../components/page-sections';
 import { pageMetadata } from '../../lib/metadata';
 
 export const metadata = pageMetadata('/contact/', 'Contact',
-  'Send Willowstep an appointment enquiry or ask about choosing an appointment, home visits or orthoses.');
+  'Send the clinic an appointment enquiry or ask about choosing an appointment, home visits or orthoses.');
 
 export default function ContactPage() {
   return <>
@@ -33,7 +33,7 @@ export default function ContactPage() {
         </ContactDetails>
 
         <div className="mt-8">
-          <UrgentNote title="Not for urgent problems">Diabetic with a new wound, colour change or swelling? Don’t wait for an email reply. Call your GP or NHS 24 on <a className="text-link" href="tel:111">111</a> today.</UrgentNote>
+          <UrgentNote />
         </div>
       </ContactAside>
     </ContactLayout>

@@ -23,14 +23,17 @@ components. Put headings, calls to action, labels and captions in page order. Ba
 own the semantic markup, Tailwind styles, accessibility and behavior. Keep typed data in `content/`
 for values the site reads programmatically, including contact details and structured collections.
 Document fields and validate IDs, required
-fields, prices, availability and references with item-specific failures. Rename in content and
-site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
+fields, prices, availability and references with item-specific failures. Rename in site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
 jamstacks.siteId/cdnUrl and optional provisioningId. Business data never goes there. Reuse the design's
 illustrations and palette rather than adding unrelated assets.
 
-### Willowstep content ownership
+### Clinic content ownership
 
-`content/business.ts` owns clinic contact details, landmark and hours. Edit prices, the fees
+The setup form binds `site.config.json` for name, description and time zone. The remaining setup
+literals are in `content/business.ts` for the homepage headline and introduction, public contacts,
+clinic address, opening schedule and home-visit area. The wordmark is derived from the name.
+The Edinburgh schematic and location-specific notes are shown only for the demo address.
+Edit prices, the fees
 effective date and appointment availability in `content/appointments.ts`. Profiles, rota and
 new-patient status live in `content/practitioners.ts`. Update the two appointment/practitioner
 reference arrays together. Checklist advice lives in `content/first-visit.ts`. A paused appointment

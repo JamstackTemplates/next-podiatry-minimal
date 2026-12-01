@@ -237,7 +237,7 @@ export function LinePortrait({ motif, className }: { motif: PractitionerMotif; c
 
 export function LinksMap({ className }: { className?: string }) {
   const grid = useId();
-  return <svg role="img" aria-label="Schematic showing Willowstep on the west side of Bruntsfield Links"
+  return <svg role="img" aria-label="Schematic showing the clinic on the west side of Bruntsfield Links"
     className={className} viewBox="0 0 560 327" width="560" height="327">
     <defs><MatGrid id={grid} spacing={21} /></defs>
     <rect width="560" height="327" className="mat-sheet" />
@@ -255,7 +255,7 @@ export function LinksMap({ className }: { className?: string }) {
       <text x="45" y="182">BRUNTSFIELD PLACE</text>
       <text x="315" y="27" transform="rotate(-10 315 27)">MELVILLE DRIVE</text>
       <text x="342" y="133" textAnchor="middle" fontSize="15" fill="var(--text)">Bruntsfield Links</text>
-      <text x="96" y="104" textAnchor="middle" fill="var(--accent-ink)" fontWeight="600">WILLOWSTEP</text>
+      <text x="96" y="104" textAnchor="middle" fill="var(--accent-ink)" fontWeight="600">CLINIC</text>
       <text x="28" y="300" letterSpacing="1">SCHEMATIC</text>
       <text x="519" y="277" textAnchor="middle">N</text>
     </g>

@@ -1,4 +1,5 @@
 import { feesEffectiveFrom } from '../../content/appointments';
+import { business } from '../../content/business';
 import { FeeFilter } from '../../components/fee-filter';
 import { ExtraFees, FeeGroups, categories } from '../../components/fee-ruler';
 import { PageHead } from '../../components/page-head';
@@ -7,7 +8,7 @@ import { clinicAppointments } from '../../lib/clinic';
 import { pageMetadata } from '../../lib/metadata';
 
 export const metadata = pageMetadata('/fees/', 'Appointments & fees',
-  'Compare Willowstep’s appointment types, fees, durations and practitioners, from routine podiatry to gait assessment and nail surgery.');
+  'Compare appointment types, fees, durations and practitioners, from routine podiatry to gait assessment and nail surgery.');
 
 const effectiveDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(feesEffectiveFrom));
 
@@ -34,7 +35,9 @@ export default function FeesPage() {
           <TextColumn title="Claiming">We can give you an itemised receipt for your health insurer or cash plan. You’ll need to submit the claim yourself.</TextColumn>
           <TextColumn title="Cancelling or moving">Give us 24 hours’ notice to cancel or move an appointment. With less notice we charge half the fee.</TextColumn>
         </TextColumns>
-        <SectionLead>We’re a private clinic. NHS podiatry is available through your GP or health board.</SectionLead>
+        <SectionLead>
+          We’re a private clinic.{business.demoLocation && ' NHS podiatry is available through your GP or health board.'}
+        </SectionLead>
       </div>
     </section>
     <EnquiryBand action="Send an appointment enquiry">Not sure which appointment you need? Ask.</EnquiryBand>

@@ -18,7 +18,7 @@ export function pageMetadata(path: string, title: string, description: string): 
       url,
       ...(site.url && { images: [{
         url: `${site.url}/og.png`,
-        alt: `${business.name}, with a stride of ink footprints`,
+        alt: 'A stride of ink footprints on a Harris mat',
         width: 1200,
         height: 630,
       }] }),

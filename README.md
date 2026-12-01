@@ -24,7 +24,7 @@ After review, `/cleanup-plan` or manual removal of those folders is sufficient.
 | File | Owns |
 | --- | --- |
 | `app/page.tsx` and `app/<route>/page.tsx` | Page headings, explanations, navigation calls to action and page metadata |
-| `content/business.ts` | Clinic name and wordmark, public email and phone, street address, landmark and weekly hours |
+| `content/business.ts` | Homepage headline and introduction, public email and phone, clinic address, home-visit area and weekly hours |
 | `content/practitioners.ts` | Profiles, `clinicDays`, `acceptingNewPatients`, optional `existingPatientsBio` and appointment references |
 | `content/appointments.ts` | Appointment types, whole-pound prices, durations, availability, practitioner references, extras and `feesEffectiveFrom` |
 | `content/first-visit.ts` | Checklist labels, details and optional appointment-specific advice |
@@ -39,7 +39,7 @@ After review, `/cleanup-plan` or manual removal of those folders is sufficient.
 - **Change new-patient availability.** In `content/practitioners.ts`, find `id: 'morag-lennie'` and
   set `acceptingNewPatients: true`. Home drops the existing-patients note and the profile shows
   “Taking new patients” and the standard `bio`. Set `clinicDays` to the days the practitioner is in,
-  using `mon` through `sat`. Both the directory and filter use the updated days.
+  using `mon` through `sun`. The directory and filter use those days and the published hours.
 - **Pause an appointment.** Set its `offered` flag to `false`. Home, fees, profile links,
   checklist choices and related checklist advice update together. Keep the stored references to restore
   the links and advice when the type is offered again.
@@ -47,12 +47,13 @@ After review, `/cleanup-plan` or manual removal of those folders is sufficient.
   Update both `appointmentTypeIds` and `practitionerIds` when a practitioner offers a type. Keep five
   types marked `common`. Checklist entries use `appliesTo: 'all'` or an appointment ID. The checklist
   selector includes suitable first appointments and types with their own preparation advice.
-- **Update clinic details.** Edit `business` and also update `site.config.json.name` if renaming the
-  clinic. Edit the SVG in `components/clinic-art.tsx` if the schematic needs to change. The directions
-  link goes to the public landmark. Use `site.config.json.timeZone` for the IANA zone. Hours use
-  same-day intervals in local time. Omit both times for a closed day.
+- **Update clinic details.** Use the Jamstacks website setup form, or edit the literals in
+  `content/business.ts`. Keep the address lines in street, town, region, postcode and country order.
+  For a manual address change, clear `landmark` and `locationNote`, then update any location in the introduction.
+  Directions use the clinic address after setup. Set the public name and IANA zone in `site.config.json`.
+  Opening hours use local times, such as `Mo 09:00–17:00; Tu 09:00–16:00`. Omit a closed day.
 
-Edit page copy in its route file, for example `<Hero.Heading>…</Hero.Heading>` in `app/page.tsx`.
+Edit other page copy in its route file.
 The named component handles styling and semantics. Both variable fonts are self-hosted through
 Fontsource with SIL Open Font License 1.1 notices in their npm packages. The clinic uses Besley for
 headings and Gantari for copy, schedules and fee labels.
@@ -149,6 +150,6 @@ node /home/mythz/src/mythz/jamstacks.net/tools/template-screenshots/capture.mjs 
 node --test jamstacks/config.test.mjs
 ```
 
-The template includes a 1200 × 630 social preview at `public/og.png`. Update it when the public
-wordmark or address changes. Before gallery publishing, review the preview captures, confirm the
+The 1200 × 630 social preview at `public/og.png` uses the template’s footprint artwork. The name
+and description in link previews come from `site.config.json`. Before gallery publishing, review the preview captures, confirm the
 Pages domain and HTTPS, and remove the reviewed `plan/` and `.claude/skills/` folders.

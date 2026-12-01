@@ -25,8 +25,18 @@ function Location({ children }: Props) {
   return <p className="eyebrow mb-4 text-accent-ink md:mb-7">{children}</p>;
 }
 
-function Heading({ children }: Props) {
-  return <h1 className="home-hero-heading">{children}</h1>;
+function Heading({ headline }: { headline: string }) {
+  const firstSentence = /^(.*?[.!?])\s+(.+)$/.exec(headline);
+  if (firstSentence) return <h1 className="home-hero-heading">
+    {firstSentence[1]}<br />{' '}<em>{firstSentence[2]}</em>
+  </h1>;
+
+  const words = headline.split(/\s+/);
+  const split = Math.ceil(words.length / 2);
+  return <h1 className="home-hero-heading">
+    {words.length > 1 && <>{words.slice(0, split).join(' ')}<br />{' '}</>}
+    <em>{words.slice(words.length > 1 ? split : 0).join(' ')}</em>
+  </h1>;
 }
 
 function Lead({ children }: Props) {
@@ -41,6 +51,7 @@ function Actions({ primary, secondary }: { primary: ReactNode; secondary: ReactN
 }
 
 function HoursLink({ fallback }: { fallback: string }) {
+  if (!business.hours.length) return null;
   return <a className="mt-3 inline-flex text-muted lg:mt-6" href="#hours">
     <LiveOpenBadge hours={business.hours} fallback={fallback} />
   </a>;

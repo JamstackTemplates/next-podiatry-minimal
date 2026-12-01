@@ -47,9 +47,11 @@ export function ContactDetails({ children, hours }: Props & { hours: ReactNode }
     {children}
     <div className="mt-4"><ContactLinks /></div>
     <div className="mt-3"><CopyEmail email={business.email} /></div>
-    <div className="mt-4"><ClinicAddress /></div>
-    <h3 className="mt-6 text-xl">{hours}</h3>
-    <ClinicHours hours={business.hours} compact />
+    {business.address && <div className="mt-4"><ClinicAddress /></div>}
+    {!!business.hours.length && <>
+      <h3 className="mt-6 text-xl">{hours}</h3>
+      <ClinicHours hours={business.hours} compact />
+    </>}
   </section>;
 }
 

@@ -4,9 +4,10 @@ import { EnquiryBand, SectionHeading, SectionLead } from '../../components/page-
 import { FullProfiles } from '../../components/practitioner-directory';
 import { PractitionerFilter } from '../../components/practitioner-filter';
 import { pageMetadata } from '../../lib/metadata';
+import { publicClinicDays } from '../../content/practitioners';
 
 export const metadata = pageMetadata('/practitioners/', 'Practitioners',
-  'Meet the four Willowstep podiatrists and check their clinic days, areas of focus and availability for new patients.');
+  'Meet the four podiatrists and check their clinic days, areas of focus and availability for new patients.');
 
 export default function PractitionersPage() {
   return <>
@@ -15,7 +16,7 @@ export default function PractitionersPage() {
       <PageHead.Lead>Meet the four podiatrists and see who’s in on the days you can visit.</PageHead.Lead>
     </PageHead>
     <section className="wrap section-space">
-      <PractitionerFilter label="Who’s in on…" any="Any day">
+      <PractitionerFilter label="Who’s in on…" any="Any day" days={publicClinicDays}>
         <FullProfiles focusLabel="Areas of focus" appointmentsHeading="Appointments with" offDay="Away on this day" />
       </PractitionerFilter>
     </section>

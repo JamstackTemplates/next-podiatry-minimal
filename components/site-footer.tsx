@@ -12,16 +12,16 @@ export function SiteFooter() {
         <span aria-hidden="true" className="h-px flex-1 bg-line" />
         <WillowSprig className="w-44 text-accent-ink md:w-62" />
       </div>
-      <div className="grid gap-8 md:grid-cols-[1fr_1fr_1fr] md:gap-12">
+      <div className="grid gap-8 md:auto-cols-fr md:grid-flow-col md:gap-12">
         <div>
           <SiteLink href="/" className="mb-4 block font-display text-2xl tracking-[-.06em]">{business.name}</SiteLink>
           <ClinicAddress />
-          <p className="mt-3"><Directions>Directions to Bruntsfield Links</Directions></p>
+          {business.address && <p className="mt-3"><Directions /></p>}
         </div>
-        <div>
+        {!!business.hours.length && <div>
           <h2 className="mb-3 font-sans text-base font-semibold tracking-normal">Clinic hours</h2>
           <CompactHours hours={business.hours} />
-        </div>
+        </div>}
         <div>
           <h2 className="mb-3 font-sans text-base font-semibold tracking-normal">Get in touch</h2>
           <ContactLinks />

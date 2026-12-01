@@ -9,6 +9,21 @@ export interface OpeningHours {
   /** Exclusive local HH:MM; overnight intervals are deliberately unsupported. */
   closes?: string;
 }
+export function parseOpeningHours(schedule: string): OpeningHours[] {
+  if (!schedule.trim()) return [];
+  const hours: OpeningHours[] = DAYS.map(day => ({ day }));
+  for (const entry of schedule.split(';')) {
+    const match = /^(Mo|Tu|We|Th|Fr|Sa|Su) (\d{2}:\d{2})[–-](\d{2}:\d{2})$/.exec(entry.trim());
+    if (!match) throw new Error(`Invalid opening hours: ${entry.trim()}`);
+    const [, code, opens, closes] = match;
+    const index = DAYS.findIndex(day => day.startsWith(code));
+    if (hours[index].opens) throw new Error(`Opening hours repeat ${hours[index].day}`);
+    hours[index] = { day: hours[index].day, opens, closes };
+  }
+  validateHours(hours);
+  return hours;
+}
+
 const clock = /^([01]\d|2[0-3]):[0-5]\d$/;
 export const clockMinutes = (value: string) => Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
 export function validateHours(hours: readonly OpeningHours[]): void {
@@ -25,7 +40,7 @@ export function validateHours(hours: readonly OpeningHours[]): void {
 }
 /** Browser callers supply the clock; static views never compute current availability. */
 export function clinicTime(hours: readonly OpeningHours[], timeZone: string, now = new Date()) {
-  if (!timeZone) return null;
+  if (!timeZone || !hours.length) return null;
   validateHours(hours);
   let parts: Intl.DateTimeFormatPart[];
   try {

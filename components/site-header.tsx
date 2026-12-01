@@ -22,11 +22,11 @@ function NavigationLinks({ mobile = false }: { mobile?: boolean }) {
 export function SiteHeader() {
   return <header className="site-header relative z-10 border-b border-line bg-bg paper-texture">
     <div className="wrap flex min-h-[69px] items-center justify-between gap-5 lg:min-h-[83px]">
-      <SiteLink href="/" className="flex shrink-0 items-center gap-3 hover:no-underline" aria-label={`${business.name} home`}>
+      <SiteLink href="/" className="flex min-w-0 items-center gap-3 hover:no-underline" aria-label={`${business.name} home`}>
         <MatPrint size={33} className="rotate-[23deg]" />
         <span className="grid">
-          <span className="font-display text-[1.62rem] leading-[1.12] tracking-[-.065em]">{business.wordmark}</span>
-          <span className="mt-1 text-[.66rem] leading-none font-semibold tracking-[.23em] uppercase">{business.discipline}</span>
+          <span className="wrap-anywhere font-display text-[1.62rem] leading-[1.12] tracking-[-.065em]">{business.wordmark}</span>
+          {business.discipline && <span className="mt-1 text-[.66rem] leading-none font-semibold tracking-[.23em] uppercase">{business.discipline}</span>}
         </span>
       </SiteLink>
       <div className="hidden items-center gap-[clamp(1rem,2.2vw,2.4rem)] lg:flex">

@@ -1,3 +1,5 @@
+import { serviceArea } from './business.ts';
+
 export const appointmentCategories = {
   assessment: 'Assessment',
   treatment: 'Treatment',
@@ -123,7 +125,7 @@ export const appointmentTypes: readonly AppointmentType[] = [
 export const extras: readonly Extra[] = [
   {
     id: 'home-visit',
-    name: 'Home visit surcharge, within EH9, EH10 and EH11',
+    name: serviceArea ? 'Home visit surcharge, within ' + serviceArea : 'Home visit surcharge',
     priceGBP: 25,
     practitionerIds: ['morag-lennie'],
     offered: true,

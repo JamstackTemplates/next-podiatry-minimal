@@ -1,11 +1,11 @@
-import { clinicDays, fullClinicDay, practitioners, type Practitioner } from '../content/practitioners';
+import { fullClinicDay, practitioners, publicClinicDays, type Practitioner } from '../content/practitioners';
 import { clinicAppointments } from '../lib/clinic';
 import { LinePortrait } from './clinic-art';
 import { SiteLink } from './site-link';
 
 function ClinicDays({ person }: { person: Practitioner }) {
-  return <ul className="inline-grid grid-cols-6 gap-x-2 sm:gap-x-3" aria-label="Clinic days">
-    {clinicDays.map(day => {
+  return <ul className="inline-grid grid-flow-col gap-x-2 sm:gap-x-3" aria-label="Clinic days">
+    {publicClinicDays.map(day => {
       const inClinic = person.clinicDays.includes(day);
       return <li key={day} className="grid justify-items-center gap-1 text-xs text-muted">
         <span aria-hidden="true" className="capitalize">{day}</span>
@@ -54,7 +54,7 @@ export function FullProfiles({ focusLabel, appointmentsHeading, offDay }: {
   return <div className="divide-y divide-line border-y border-line">
     {practitioners.map((person, i) => {
       const offered = appointments.forPractitioner(person.id);
-      return <article key={person.id} id={person.id} data-days={person.clinicDays.join(' ')}
+      return <article key={person.id} id={person.id} data-days={publicClinicDays.filter(day => person.clinicDays.includes(day)).join(' ')}
         className="clinic-profile grid items-start gap-6 py-8 md:grid-cols-12 md:gap-8 md:py-12 lg:py-16">
         <div className={`profile-portrait sheet-stack print-hide border border-line md:col-span-5 ${i % 2 ? 'md:order-last' : ''}`}>
           <LinePortrait motif={person.motif} className="block h-auto w-full" />

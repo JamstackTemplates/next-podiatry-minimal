@@ -6,7 +6,7 @@ import { clinicAppointments } from '../../lib/clinic';
 import { pageMetadata } from '../../lib/metadata';
 
 export const metadata = pageMetadata('/first-visit/', 'First visit',
-  'See what to bring to your first Willowstep appointment and what happens before, during and after a 45-minute assessment.');
+  'See what to bring to your first podiatry appointment and what happens before, during and after a 45-minute assessment.');
 
 export default function FirstVisitPage() {
   const { checklist, checklistOptions } = clinicAppointments();
@@ -42,7 +42,7 @@ export default function FirstVisitPage() {
         <TextColumn title="Follow-up if you need it">If another visit would help, we’ll explain what it’s for and when to come back.</TextColumn>
       </TextColumns>
       <div className="mt-9">
-        <UrgentNote title="Not for urgent problems">Diabetic with a new wound, colour change or swelling? Don’t wait for an email reply. Call your GP or NHS 24 on <a className="text-link" href="tel:111">111</a> today.</UrgentNote>
+        <UrgentNote />
       </div>
     </section>
 

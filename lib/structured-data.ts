@@ -5,30 +5,34 @@ import { site } from './site.ts';
 
 export function businessStructuredData() {
   const url = absoluteUrl('/');
-  const { street, neighbourhood, city, postcode, country } = business.address;
+  const { address, hours } = business;
+  const openingHoursSpecification = hours.flatMap(({ day, opens, closes }) => opens && closes ? [{
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: `https://schema.org/${day}`,
+    opens,
+    closes,
+  }] : []);
   return {
     '@context': 'https://schema.org',
     '@type': 'MedicalClinic',
     name: business.name,
     description: site.description,
     email: business.email,
-    telephone: business.phone,
+    ...(business.phone ? { telephone: business.phone } : {}),
     ...(url ? { url } : {}),
     medicalSpecialty: 'Podiatric',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: `${street}, ${neighbourhood}`,
-      addressLocality: city,
-      postalCode: postcode,
-      addressCountry: country,
-    },
-    areaServed: city,
-    openingHoursSpecification: business.hours.flatMap(({ day, opens, closes }) => opens && closes ? [{
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: `https://schema.org/${day}`,
-      opens,
-      closes,
-    }] : []),
+    ...(address ? {
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: address.street,
+        addressLocality: address.city,
+        ...(address.region ? { addressRegion: address.region } : {}),
+        ...(address.postcode ? { postalCode: address.postcode } : {}),
+        addressCountry: address.country,
+      },
+      areaServed: address.city,
+    } : {}),
+    ...(openingHoursSpecification.length ? { openingHoursSpecification } : {}),
     employee: practitioners.map(person => ({
       '@type': 'Person',
       name: person.name,

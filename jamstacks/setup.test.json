@@ -1,0 +1,29 @@
+{
+  "domain": "elan-vale-podiatry.example",
+  "values": {
+    "name": "Élan & Vale Podiatry",
+    "description": "Foot and ankle appointments in Perth, from help with persistent heel pain to practical footwear advice and support for getting back to activities.",
+    "timeZone": "Australia/Perth",
+    "headline": "Move freely. Step lightly.",
+    "introduction": "Tell us what’s keeping you off your feet. We’ll help you choose the right appointment and make a plan together.",
+    "email": "hello@elan-vale-podiatry.example",
+    "phone": "+61 8 5550 0142",
+    "address": {
+      "streetAddress": "Suite 3, 24 Banksia Way",
+      "addressLocality": "Perth",
+      "addressRegion": "WA",
+      "postalCode": "6000",
+      "addressCountry": "AU"
+    },
+    "hours": {
+      "monday": "09:15–16:15",
+      "tuesday": "09:15–16:15",
+      "wednesday": "11:00–17:00",
+      "thursday": "08:00–15:00",
+      "friday": "10:00–14:30",
+      "saturday": "",
+      "sunday": ""
+    },
+    "serviceArea": "Perth and Subiaco"
+  }
+}

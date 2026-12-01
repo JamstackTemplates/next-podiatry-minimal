@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { business } from '../content/business';
 import { BandPrints, InkEdge, WillowSprig } from './clinic-art';
 import { SiteLink } from './site-link';
 
@@ -26,10 +27,15 @@ export function EnquiryBand({ children, action }: Props & { action: ReactNode })
   </div>;
 }
 
-export function UrgentNote({ title, children }: Props & { title: ReactNode }) {
+export function UrgentNote() {
   return <aside className="border border-line border-l-3 border-l-clay bg-surface px-5 py-5 md:px-6">
-    <h2 className="text-xl tracking-tight">{title}</h2>
-    <p className="mt-2 max-w-[58ch] text-muted">{children}</p>
+    <h2 className="text-xl tracking-tight">Not for urgent problems</h2>
+    <p className="mt-2 max-w-[58ch] text-muted">
+      Diabetic with a new wound, colour change or swelling? Don’t wait for an email reply.{' '}
+      {business.demoLocation
+        ? <>Call your GP or NHS 24 on <a className="text-link" href="tel:111">111</a> today.</>
+        : 'Seek urgent medical care today.'}
+    </p>
   </aside>;
 }
 

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DAYS, openingLabel, validateHours, type OpeningHours } from '../lib/hours.ts';
+import { DAYS, openingLabel, parseOpeningHours, validateHours, type OpeningHours } from '../lib/hours.ts';
 
 const hours: OpeningHours[] = DAYS.map(day => day === 'Monday' ? { day } : { day, opens: '09:00', closes: '17:00' });
 const at = (date: string, zone = 'America/New_York') => openingLabel(hours, zone, new Date(date));
@@ -28,6 +28,17 @@ test('invalid/incomplete/overnight intervals name the weekday to fix', () => {
   for (const opens of ['24:00', '9:00', '18:00']) assert.throws(() => validateHours(hours.map(x => x.day === 'Tuesday' ? { ...x, opens } : x)), /Tuesday/);
   assert.throws(() => validateHours(hours.slice(1)), /Monday/);
   assert.throws(() => validateHours(hours.map(x => x.day === 'Tuesday' ? { ...x, closes: undefined } : x)), /Tuesday/);
+});
+
+test('configured opening hours keep closed weekdays and support an empty schedule', () => {
+  assert.deepEqual(parseOpeningHours(''), []);
+  assert.equal(openingLabel([], 'Europe/London'), 'See opening hours');
+  const schedule = parseOpeningHours('Tu 09:00–16:30; Su 10:00–12:00');
+  assert.deepEqual(schedule.filter(entry => entry.opens), [
+    { day: 'Tuesday', opens: '09:00', closes: '16:30' },
+    { day: 'Sunday', opens: '10:00', closes: '12:00' },
+  ]);
+  assert.throws(() => parseOpeningHours('Tu 09:00–16:30; Tu 10:00–12:00'), /repeat Tuesday/);
 });
 
 test('Willowstep opening hours and clinic-day labels use London local time', () => {

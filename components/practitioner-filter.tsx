@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { clinicDays, fullClinicDay, type ClinicDay } from '../content/practitioners';
+import { fullClinicDay, type ClinicDay } from '../content/practitioners';
 import { MeasureRule } from './clinic-art';
 
-export function PractitionerFilter({ children, any, label }: { children: ReactNode; any: string; label: string }) {
+export function PractitionerFilter({ children, any, label, days }: { children: ReactNode; any: string; label: string; days: readonly ClinicDay[] }) {
   const list = useRef<HTMLDivElement>(null);
   const [enhanced, setEnhanced] = useState(false);
   const [day, setDay] = useState<ClinicDay | 'any'>('any');
@@ -31,7 +31,7 @@ export function PractitionerFilter({ children, any, label }: { children: ReactNo
       <h2 className="mb-3 font-sans text-lg font-semibold tracking-normal" id="clinic-day-filter">{label}</h2>
       <div role="group" aria-labelledby="clinic-day-filter" className="flex flex-wrap gap-1.5 sm:gap-2">
         <button type="button" className="toggle-choice" aria-pressed={day === 'any'} onClick={() => setDay('any')}>{any}</button>
-        {clinicDays.map(value => <button key={value} type="button" className="toggle-choice capitalize"
+        {days.map(value => <button key={value} type="button" className="toggle-choice capitalize"
           aria-label={fullClinicDay[value]} aria-pressed={day === value} onClick={() => setDay(value)}>{value}</button>)}
       </div>
       <MeasureRule className="mt-3 opacity-75" />

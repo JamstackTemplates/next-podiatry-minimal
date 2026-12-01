@@ -32,14 +32,16 @@ function validateReferences(refs: readonly string[], target: ReadonlySet<string>
   }
 }
 
-test('business details and the Edinburgh schedule are valid', () => {
-  for (const key of ['name', 'wordmark', 'discipline', 'email', 'landmark', 'phone'] as const) {
+test('business details and any supplied schedule are valid', () => {
+  for (const key of ['name', 'wordmark', 'email'] as const) {
     required(business[key], `business.${key}`);
   }
-  for (const [key, value] of Object.entries(business.address)) required(value, `business.address.${key}`);
+  if (business.address) {
+    for (const key of ['street', 'city', 'country'] as const) required(business.address[key], `business.address.${key}`);
+  }
   assert.match(business.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'business.email: valid public email required');
-  assert.match(business.phone, /^[+\d ()-]+$/, 'business.phone: a dialable phone number is required');
-  validateHours(business.hours);
+  if (business.phone) assert.match(business.phone, /^[+\d ().-]+$/, 'business.phone: use a dialable phone number');
+  if (business.hours.length) validateHours(business.hours);
 });
 
 test('practitioners have valid profile fields, rota, availability and appointment references', () => {
@@ -134,11 +136,14 @@ test('the MedicalClinic schema derives employees, area, contact and hours from c
   const schema = businessStructuredData();
   assert.equal(schema['@type'], 'MedicalClinic');
   assert.equal(schema.medicalSpecialty, 'Podiatric');
-  assert.equal(schema.areaServed, business.address.city);
+  assert.equal(schema.areaServed, business.address?.city);
   assert.equal(schema.email, business.email);
-  assert.equal(schema.telephone, business.phone);
+  assert.equal(schema.telephone, business.phone || undefined);
+  assert.equal(schema.address?.streetAddress, business.address?.street);
+  assert.equal(schema.address?.addressRegion, business.address?.region || undefined);
+  assert.equal(schema.address?.postalCode, business.address?.postcode || undefined);
   assert.deepEqual(schema.employee.map(person => person.name), practitioners.map(person => person.name));
-  assert.deepEqual(schema.openingHoursSpecification.map(entry => entry.opens),
+  assert.deepEqual(schema.openingHoursSpecification?.map(entry => entry.opens) ?? [],
     business.hours.flatMap(entry => entry.opens ? [entry.opens] : []));
   assert.ok(!Object.hasOwn(schema, 'geo'));
 });
